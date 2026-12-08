@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const comportamentoRolagem = () => (semAnimacao ? "auto" : "smooth");
 
   /* =========================================================
-     0. ALTURA REAL DO CABEÇALHO (usada no scroll-margin-top)
+0. ALTURA REAL DO CABEÇALHO (usada no scroll-margin-top)
      A rolagem para #sobre e #contato é a nativa do navegador;
      nenhum link é interceptado.
      ========================================================= */
@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     1. MENU MOBILE (HEADER COMPARTILHADO)
+1. MENU MOBILE (HEADER COMPARTILHADO)
      ========================================================= */
   const menuToggle = document.querySelector(".menu-toggle");
   const navMenu = document.querySelector(".nav-menu");
@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     2. ANIMAÇÃO DE ENTRADA AO ROLAR
+2. ANIMAÇÃO DE ENTRADA AO ROLAR
      ========================================================= */
   const observador =
     !semAnimacao && "IntersectionObserver" in window
@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
   revelarAoRolar(document);
 
   /* =========================================================
-     3. CARROSSEL DOS NÍVEIS DE CURSOS (.nivel > .carrossel)
+3. CARROSSEL DOS NÍVEIS DE CURSOS (.nivel > .carrossel)
      ========================================================= */
   document.querySelectorAll(".nivel").forEach((nivel) => {
     const trilho = nivel.querySelector(".carrossel");
@@ -103,6 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const atualizarSetas = () => {
       const semRolagem = trilho.scrollWidth - trilho.clientWidth <= 8;
       setas.forEach((seta) => (seta.disabled = semRolagem));
+      setas[0].parentElement.hidden = semRolagem;
     };
 
     setas.forEach((seta, indice) => {
@@ -131,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* =========================================================
-     4. TESTE VOCACIONAL (GANCHOS: #quiz-box, #quiz-resultado)
+4. TESTE VOCACIONAL (GANCHOS: #quiz-box, #quiz-resultado)
      ========================================================= */
   const quizBox = document.getElementById("quiz-box");
   const quizPergunta = document.getElementById("quiz-pergunta");
@@ -357,6 +358,33 @@ document.addEventListener("DOMContentLoaded", () => {
     let respostasEscolhidas = [];
     let travado = false;
 
+    function fecharDicaPremium() {
+      const dica = document.getElementById("dica-premium-canto");
+      if (dica) dica.remove();
+    }
+
+    function mostrarDicaPremium(premiumAtivo) {
+      fecharDicaPremium();
+      if (premiumAtivo) return;
+
+      const dica = document.createElement("aside");
+      dica.id = "dica-premium-canto";
+      dica.className = "dica-premium-canto";
+      dica.setAttribute("aria-label", "Premium da Kiiagi");
+      dica.innerHTML = `
+        <div class="dica-premium-topo">
+          <span class="dica-premium-tag">Premium da Kiiagi</span>
+          <button type="button" class="dica-premium-fechar" aria-label="Fechar">×</button>
+        </div>
+        <p class="dica-premium-texto">
+          <strong>Quer acelerar sua entrada na área?</strong> No <strong>Kiiagi Premium (R$ 14,90/mês)</strong> você desbloqueia plano de ação passo a passo, mentoria ao vivo (30–45 min) com tutores parceiros, revisão de currículo/LinkedIn e simulado de entrevista.
+        </p>
+      `;
+
+      dica.querySelector(".dica-premium-fechar").addEventListener("click", fecharDicaPremium);
+      document.body.appendChild(dica);
+    }
+
     function renderizarPergunta(moverFoco) {
       const atual = perguntas[indiceAtual];
       quizPergunta.textContent = atual.titulo;
@@ -480,20 +508,17 @@ document.addEventListener("DOMContentLoaded", () => {
         .map((hab) => `<li class="tag-habilidade">${hab}</li>`)
         .join("");
 
-      const blocoPremiumResultado = premiumAtivo
+      const blocoPremiumAtivo = premiumAtivo
         ? `
-          <div style="margin-top:16px; padding:14px 16px; border-radius:14px; background:#FFF8EB; border:1px solid #F5C26B; color:#5A3E00;">
-            <strong style="display:block; margin-bottom:8px;">★ Plano de Ação Passo a Passo (Kiiagi Premium)</strong>
-            <div style="display:flex; flex-direction:column; gap:8px; font-size:0.88rem;">
-              <a href="${perfil.linkCursos}" style="color:#8F1D2C; font-weight:700; text-decoration:underline;">1. ${perfil.planoPremium[0]} →</a>
-              <button type="button" data-acao-premium="Mentoria ao vivo com tutor (30–45 min)" style="text-align:left; background:none; border:none; padding:0; color:#8F1D2C; font-weight:700; text-decoration:underline; cursor:pointer;">2. ${perfil.planoPremium[1]} →</button>
-              <button type="button" data-acao-premium="Revisão de Currículo e LinkedIn" style="text-align:left; background:none; border:none; padding:0; color:#8F1D2C; font-weight:700; text-decoration:underline; cursor:pointer;">3. ${perfil.planoPremium[2]} →</button>
+          <div class="bloco-premium-resultado">
+            <strong>★ Plano de Ação Passo a Passo (Kiiagi Premium)</strong>
+            <div class="lista-plano-premium">
+              <a href="${perfil.linkCursos}">1. ${perfil.planoPremium[0]} →</a>
+              <button type="button" data-acao-premium="Mentoria ao vivo com tutor (30–45 min)">2. ${perfil.planoPremium[1]} →</button>
+              <button type="button" data-acao-premium="Revisão de Currículo e LinkedIn">3. ${perfil.planoPremium[2]} →</button>
             </div>
           </div>`
-        : `
-          <div style="margin-top:16px; padding:12px 16px; border-radius:14px; background:#FFF5F6; border:1px dashed #D98A95; color:#5A0F18; font-size:0.88rem;">
-            <strong>Quer acelerar sua entrada na área?</strong> No <strong>Kiiagi Premium (R$ 14,90/mês)</strong> você desbloqueia relatório detalhado, mentoria ao vivo (30–45 min) com tutores parceiros, revisão de currículo/LinkedIn e simulado de entrevista.
-          </div>`;
+        : "";
 
       const mostrarCaminhos = areaVencedora === "tech";
 
@@ -507,7 +532,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <p class="resultado-descricao">${perfil.descricao}</p>
               <h3 class="resultado-subtitulo">Por que essa área combina com você</h3>
               <ul class="motivos">${motivos}</ul>
-              ${blocoPremiumResultado}
+              ${blocoPremiumAtivo}
             </div>
             <div class="painel-habilidades">
               <h3>Habilidades e características</h3>
@@ -536,12 +561,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
       document.getElementById("btn-refazer-teste").addEventListener("click", reiniciarTeste);
 
+      mostrarDicaPremium(premiumAtivo);
       revelarAoRolar(quizResultado);
       quizResultado.querySelector(".resultado-titulo").focus({ preventScroll: true });
       quizResultado.scrollIntoView({ behavior: comportamentoRolagem(), block: "start" });
     }
 
     function reiniciarTeste() {
+      fecharDicaPremium();
       indiceAtual = 0;
       respostasEscolhidas = [];
       quizResultado.style.display = "none";
@@ -556,7 +583,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     5. FORMULÁRIO DE CONTATO ASSÍNCRONO (GANCHO: #form-contato)
+5. FORMULÁRIO DE CONTATO ASSÍNCRONO (GANCHO: #form-contato)
      ========================================================= */
   const formContato = document.getElementById("form-contato");
   const btnEnviar = document.getElementById("btn-enviar");
@@ -566,10 +593,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const textoBotao = btnEnviar ? btnEnviar.textContent : "";
     if (statusEnvio) statusEnvio.setAttribute("aria-live", "polite");
 
-    const mostrarStatus = (texto, cor) => {
+    const mostrarStatus = (texto, estado) => {
       if (!statusEnvio) return;
       statusEnvio.style.display = "block";
-      statusEnvio.style.color = cor;
+      statusEnvio.dataset.estado = estado;
       statusEnvio.textContent = texto;
     };
 
@@ -591,9 +618,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!response.ok) throw new Error("Erro ao enviar");
 
         formContato.reset();
-        mostrarStatus("Mensagem enviada com sucesso! Em breve retornaremos.", "#1B7A3E");
+        mostrarStatus("Mensagem enviada com sucesso! Em breve retornaremos.", "sucesso");
       } catch (error) {
-        mostrarStatus("Não foi possível enviar agora. Tente novamente em instantes.", "#B42632");
+        mostrarStatus("Não foi possível enviar agora. Tente novamente em instantes.", "erro");
       } finally {
         if (btnEnviar) {
           btnEnviar.disabled = false;
@@ -604,7 +631,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     6. LOGIN, SESSÃO, MENTORIA ESTILO MENVO E FREEMIUM (R$ 14,90)
+6. LOGIN, SESSÃO, MENTORIA ESTILO MENVO E FREEMIUM (R$ 14,90)
      ========================================================= */
   const CHAVE_SESSAO = "kiiagi_usuario_logado";
   const CHAVE_CONTAS = "kiiagi_contas";
@@ -659,9 +686,11 @@ document.addEventListener("DOMContentLoaded", () => {
   document.body.classList.toggle("usuario-logado", Boolean(usuarioLogado));
   document.body.classList.toggle("usuario-premium", ehPremium);
 
-  function renderizarListaAgendamentos(alvoId = "lista-agendamentos-premium") {
-    const container = document.getElementById(alvoId);
-    if (!container) return;
+  function renderizarListaAgendamentos() {
+    const containers = Array.from(
+      document.querySelectorAll("#lista-agendamentos-premium, .lista-agendamentos-premium")
+    );
+    if (!containers.length) return;
 
     let lista = [];
     try {
@@ -670,20 +699,20 @@ document.addEventListener("DOMContentLoaded", () => {
       lista = [];
     }
 
-    if (!lista.length) {
-      container.innerHTML = `<p style="margin:4px 0 0 0; font-size:0.85rem; color:#6B4E54;">Nenhuma mentoria agendada ainda.</p>`;
-      return;
-    }
+    const html = !lista.length
+      ? `<p class="agendamentos-vazio">Nenhuma mentoria agendada ainda.</p>`
+      : `<ul class="lista-agendamentos">
+          ${lista
+            .map(
+              (item) =>
+                `<li><strong>${item.mentor || "Tutor parceiro"}</strong> — ${item.servico} (${item.horario})</li>`
+            )
+            .join("")}
+        </ul>`;
 
-    container.innerHTML = `
-      <ul style="margin:6px 0 0 0; padding-left:18px; font-size:0.86rem; color:#3D2227;">
-        ${lista
-          .map(
-            (item) =>
-              `<li><strong>${item.mentor || "Tutor parceiro"}</strong> — ${item.servico} (${item.horario})</li>`
-          )
-          .join("")}
-      </ul>`;
+    containers.forEach((container) => {
+      container.innerHTML = html;
+    });
   }
 
   function abrirModalPremium(
@@ -694,33 +723,32 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!modal) {
       modal = document.createElement("div");
       modal.id = "modal-kiiagi-premium";
-      modal.style.cssText =
-        "position:fixed; inset:0; background:rgba(24,8,12,0.62); display:flex; align-items:center; justify-content:center; padding:16px; z-index:9999;";
+      modal.className = "modal-kiiagi-premium";
       modal.innerHTML = `
-        <div style="background:#FFF; border-radius:20px; max-width:460px; width:100%; padding:24px; box-shadow:0 20px 50px rgba(0,0,0,0.28); color:#2B1418; position:relative;">
-          <button type="button" id="fechar-modal-premium" aria-label="Fechar" style="position:absolute; top:14px; right:16px; border:none; background:transparent; font-size:1.4rem; cursor:pointer; color:#7A2330;">×</button>
-          <span style="display:inline-block; background:#FFF3CD; color:#7A4F01; font-weight:700; font-size:0.78rem; padding:4px 10px; border-radius:999px; margin-bottom:8px;">★ Kiiagi Premium • R$ 14,90/mês</span>
-          <h3 style="margin:0 0 8px 0; color:#8F1D2C; font-size:1.25rem;">Agendar Mentoria Individual</h3>
-          <p id="subtitulo-modal-premium" style="margin:0 0 14px 0; font-size:0.9rem; color:#5A3A40;">Escolha o atendimento com nossos tutores profissionais parceiros:</p>
-          <form id="form-agendamento-premium" style="display:grid; gap:10px;">
+        <div class="modal-kiiagi-dialogo">
+          <button type="button" id="fechar-modal-premium" class="modal-kiiagi-fechar" aria-label="Fechar">×</button>
+          <span class="selo-premium">★ Kiiagi Premium • R$ 14,90/mês</span>
+          <h3>Agendar Mentoria Individual</h3>
+          <p id="subtitulo-modal-premium" class="modal-kiiagi-subtitulo">Escolha o atendimento com nossos tutores profissionais parceiros:</p>
+          <form id="form-agendamento-premium" class="form-agendamento-premium">
             <input type="hidden" id="premium-mentor" value="Tutor parceiro">
-            <select id="premium-servico" class="campo-input" style="padding:10px 12px; border-radius:10px; border:1px solid #D8B4BA;">
+            <select id="premium-servico" class="campo-input">
               <option value="Mentoria ao vivo com tutor (30–45 min)">Mentoria ao vivo com tutor (30–45 min)</option>
               <option value="Revisão de Currículo e LinkedIn">Revisão de Currículo e LinkedIn</option>
               <option value="Simulado de Entrevista para Primeiro Emprego">Simulado de Entrevista para Primeiro Emprego</option>
             </select>
-            <input type="text" id="premium-horario" class="campo-input" placeholder="Melhor dia e turno (ex.: Quarta à tarde)" required style="padding:10px 12px; border-radius:10px; border:1px solid #D8B4BA;">
-            <button type="submit" class="btn-pill-carmim" style="margin-top:4px; cursor:pointer;">Confirmar solicitação</button>
+            <input type="text" id="premium-horario" class="campo-input" placeholder="Melhor dia e turno (ex.: Quarta à tarde)" required>
+            <button type="submit" class="btn-pill-carmim">Confirmar solicitação</button>
           </form>
-          <p id="status-agendamento-premium" style="margin:12px 0 0 0; font-size:0.88rem; font-weight:600; display:none;"></p>
+          <p id="status-agendamento-premium" class="status-agendamento-premium" aria-live="polite"></p>
         </div>`;
       document.body.appendChild(modal);
 
       modal.addEventListener("click", (e) => {
-        if (e.target === modal) modal.style.display = "none";
+        if (e.target === modal) modal.classList.remove("aberto");
       });
       document.getElementById("fechar-modal-premium").addEventListener("click", () => {
-        modal.style.display = "none";
+        modal.classList.remove("aberto");
       });
       document.getElementById("form-agendamento-premium").addEventListener("submit", (e) => {
         e.preventDefault();
@@ -738,8 +766,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         renderizarListaAgendamentos();
-        status.style.display = "block";
-        status.style.color = "#1B7A3E";
+        status.dataset.estado = "sucesso";
         status.textContent = `Solicitação confirmada com ${mentor}: ${servico} (${horario}).`;
         e.target.reset();
         document.getElementById("premium-mentor").value = mentor;
@@ -758,59 +785,66 @@ document.addEventListener("DOMContentLoaded", () => {
           : "Escolha o atendimento com nossos tutores profissionais parceiros:";
     }
     const status = document.getElementById("status-agendamento-premium");
-    if (status) status.style.display = "none";
-    modal.style.display = "flex";
+    if (status) {
+      status.textContent = "";
+      delete status.dataset.estado;
+    }
+    modal.classList.add("aberto");
   }
 
   function montarVitrineMentores() {
-    const alvo = document.getElementById("mentores-kiiagi");
-    if (!alvo || alvo.dataset.montado === "true") return;
-    alvo.dataset.montado = "true";
+    const alvos = Array.from(document.querySelectorAll("#mentores-kiiagi"));
+    if (!alvos.length) return;
 
     const cardsHtml = MENTORES_KIIAGI.map(
       (m) => `
-        <article style="background:#FFF; border:1px solid #E8C5CB; border-radius:16px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+        <article class="card-mentor">
           <div>
-            <span style="display:inline-block; font-size:0.75rem; font-weight:700; color:#8F1D2C; background:#FDECEF; padding:4px 10px; border-radius:999px;">${m.area}</span>
-            <h4 style="margin:10px 0 4px 0; font-size:1.05rem; color:#2B1418;">${m.nome}</h4>
-            <p style="margin:0 0 8px 0; font-size:0.88rem; color:#5A3A40;">${m.foco}</p>
-            <p style="margin:0; font-size:0.8rem; color:#7A5C62;">${m.formato}</p>
+            <span class="tag-area-mentor">${m.area}</span>
+            <h4>${m.nome}</h4>
+            <p class="foco-mentor">${m.foco}</p>
+            <p class="formato-mentor">${m.formato}</p>
           </div>
-          <button type="button" data-mentor-nome="${m.nome}" class="btn-pill-carmim" style="width:100%; cursor:pointer; font-size:0.86rem; padding:9px 14px;">
+          <button type="button" data-mentor-nome="${m.nome}" class="btn-pill-carmim btn-agendar-mentor">
             Agendar com ${m.nome.split(" ")[0]}
           </button>
         </article>`
     ).join("");
 
-    alvo.innerHTML = `
-      <div style="background:#FFFDFD; border:1px solid #F0D4D9; border-radius:20px; padding:20px; margin:20px 0;">
-        <div style="margin-bottom:14px;">
-          <h3 style="margin:0 0 4px 0; color:#8F1D2C; font-size:1.2rem;">Tutores e Mentores Parceiros</h3>
-          <p style="margin:0; font-size:0.9rem; color:#5A3A40;">Escolha um mentor para orientação individual, revisão de currículo/LinkedIn ou simulado de entrevista (Kiiagi Premium — R$ 14,90/mês).</p>
-        </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px;">
-          ${cardsHtml}
-        </div>
-        <div style="margin-top:16px; padding-top:12px; border-top:1px solid #F3E2E5;">
-          <strong style="font-size:0.88rem; color:#5A0F18;">Seus agendamentos:</strong>
-          <div id="lista-agendamentos-premium"></div>
-        </div>
-      </div>`;
+    alvos.forEach((alvo) => {
+      if (alvo.dataset.montado === "true") return;
+      alvo.dataset.montado = "true";
 
-    renderizarListaAgendamentos();
+      alvo.innerHTML = `
+        <div class="vitrine-mentores-box">
+          <div class="vitrine-mentores-topo">
+            <h3>Tutores e Mentores Parceiros</h3>
+            <p>Escolha um mentor para orientação individual, revisão de currículo/LinkedIn ou simulado de entrevista (Kiiagi Premium — R$ 14,90/mês).</p>
+          </div>
+          <div class="grid-mentores">
+            ${cardsHtml}
+          </div>
+          <div class="vitrine-mentores-agendamentos">
+            <strong>Seus agendamentos:</strong>
+            <div class="lista-agendamentos-premium"></div>
+          </div>
+        </div>`;
 
-    alvo.querySelectorAll("[data-mentor-nome]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (!usuarioLogado) {
-          window.location.href = rotaLogin;
-          return;
-        }
-        abrirModalPremium("Mentoria ao vivo com tutor (30–45 min)", btn.dataset.mentorNome);
+      alvo.querySelectorAll("[data-mentor-nome]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!usuarioLogado) {
+            window.location.href = rotaLogin;
+            return;
+          }
+          abrirModalPremium("Mentoria ao vivo com tutor (30–45 min)", btn.dataset.mentorNome);
+        });
       });
     });
+
+    renderizarListaAgendamentos();
   }
 
-  // 6.1 Atualiza cabeçalho SEM duplicar botão Premium e com contraste legível
+  // 6.1 Atualiza cabeçalho SEM duplicar botão Premium
   if (usuarioLogado) {
     const botoesHeader = Array.from(document.querySelectorAll(".btn-header"));
     botoesHeader.forEach((botao) => {
@@ -830,11 +864,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const btnPremium = document.createElement("button");
       btnPremium.type = "button";
       btnPremium.className = "btn-toggle-premium";
+      if (ehPremium) btnPremium.classList.add("ativo");
       btnPremium.textContent = ehPremium ? "★ Premium Ativo" : "Assinar Premium (R$ 14,90)";
-      btnPremium.style.cssText =
-        "margin-left: 10px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid #B45309; background: " +
-        (ehPremium ? "#FDE68A" : "#FFFBEB") +
-        "; color: #78350F; font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap;";
 
       btnPremium.addEventListener("click", () => {
         const persistir = Boolean(localStorage.getItem(CHAVE_SESSAO));
@@ -857,14 +888,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll("[data-requer-premium]").forEach((el) => {
     if (!ehPremium) {
-      el.style.position = "relative";
-      el.style.opacity = "0.82";
+      el.classList.add("bloqueado-premium");
       const aviso = document.createElement("div");
-      aviso.style.cssText =
-        "margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: #FFF8EB; border: 1px solid #F5C26B; color: #5A3E00; font-size: 0.85rem; line-height: 1.4;";
+      aviso.className = "aviso-requer-premium";
       aviso.innerHTML = usuarioLogado
         ? "<strong>Exclusivo Kiiagi Premium (R$ 14,90/mês):</strong> mentoria ao vivo (30–45 min) com tutores parceiros, revisão de currículo/LinkedIn e simulado de entrevista. Clique em <em>Assinar Premium</em> no topo para liberar."
-        : `<strong>Exclusivo Kiiagi Premium (R$ 14,90/mês):</strong> mentoria com tutores parceiros, revisão de currículo e simulado de entrevista. <a href="${rotaLogin}" style="color:#8F1D2C; font-weight:700; text-decoration:underline;">Entrar na conta</a>`;
+        : `<strong>Exclusivo Kiiagi Premium (R$ 14,90/mês):</strong> mentoria com tutores parceiros, revisão de currículo e simulado de entrevista. <a href="${rotaLogin}">Entrar na conta</a>`;
       el.appendChild(aviso);
 
       el.querySelectorAll("a, button").forEach((acao) => {
@@ -887,13 +916,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (ehPremium) {
         painelSalvo.innerHTML = `
-          <div style="background:#FFF8EB; border:1px solid #F5C26B; border-radius:16px; padding:16px 20px; margin-bottom:20px; color:#5A3E00;">
+          <div class="painel-usuario-premium">
             <strong>★ Painel Kiiagi Premium — ${usuarioLogado.nome}</strong>
-            ${salvo ? `<p style="margin:6px 0 10px 0;"><strong>Área recomendada:</strong> ${salvo.titulo}</p>` : ""}
-            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
-              <a href="${rotaCarreira}" class="btn-pill-carmim" style="font-size:0.84rem; padding:8px 14px;">1. Abrir trilha de cursos</a>
-              <button type="button" data-abrir-premium="Mentoria ao vivo com tutor (30–45 min)" class="btn-pill-outline" style="font-size:0.84rem; padding:8px 14px; cursor:pointer;">2. Agendar tutor parceiro</button>
-              <button type="button" data-abrir-premium="Revisão de Currículo e LinkedIn" class="btn-pill-outline" style="font-size:0.84rem; padding:8px 14px; cursor:pointer;">3. Revisão de currículo / entrevista</button>
+            ${salvo ? `<p class="area-recomendada-salva"><strong>Área recomendada:</strong> ${salvo.titulo}</p>` : ""}
+            <div class="acoes-painel-premium">
+              <a href="${rotaCarreira}" class="btn-pill-carmim btn-acao-compacta">1. Abrir trilha de cursos</a>
+              <button type="button" data-abrir-premium="Mentoria ao vivo com tutor (30–45 min)" class="btn-pill-outline btn-acao-compacta">2. Agendar tutor parceiro</button>
+              <button type="button" data-abrir-premium="Revisão de Currículo e LinkedIn" class="btn-pill-outline btn-acao-compacta">3. Revisão de currículo / entrevista</button>
             </div>
             <div id="mentores-kiiagi"></div>
           </div>`;
@@ -903,9 +932,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       } else if (salvo) {
         painelSalvo.innerHTML = `
-          <div style="background:#FFF8F8; border:1px solid #F2C6CC; border-radius:16px; padding:14px 18px; margin-bottom:20px; color:#5A0F18;">
+          <div class="painel-usuario-free">
             <strong>Perfil salvo (Kiiagi Free) — ${usuarioLogado.nome}:</strong> ${salvo.titulo}.
-            <span style="display:block; margin-top:4px; font-size:0.86rem;">Ative o <strong>Kiiagi Premium (R$ 14,90/mês)</strong> no topo para liberar mentoria ao vivo com tutores parceiros, revisão de currículo/LinkedIn e simulado de entrevista.</span>
+            <span>Ative o <strong>Kiiagi Premium (R$ 14,90/mês)</strong> no topo para liberar mentoria ao vivo com tutores parceiros, revisão de currículo/LinkedIn e simulado de entrevista.</span>
           </div>`;
       }
     } catch (e) {
@@ -926,14 +955,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const botaoLogin = formLogin.querySelector(".btn-login");
 
     const avisoLogin = document.createElement("p");
+    avisoLogin.className = "aviso-login";
     avisoLogin.setAttribute("aria-live", "polite");
-    avisoLogin.style.cssText =
-      "margin-top: 12px; font-size: 0.88rem; font-weight: 600; text-align: center; display: none;";
     if (botaoLogin) botaoLogin.insertAdjacentElement("afterend", avisoLogin);
 
     const mostrarAvisoLogin = (texto, erro = false) => {
-      avisoLogin.style.display = "block";
-      avisoLogin.style.color = erro ? "#B42632" : "#1B7A3E";
+      avisoLogin.dataset.estado = erro ? "erro" : "sucesso";
       avisoLogin.textContent = texto;
     };
 
@@ -952,7 +979,8 @@ document.addEventListener("DOMContentLoaded", () => {
       linkCadastro.addEventListener("click", (event) => {
         event.preventDefault();
         modoCadastro = !modoCadastro;
-        avisoLogin.style.display = "none";
+        avisoLogin.textContent = "";
+        delete avisoLogin.dataset.estado;
 
         if (tituloLogin) tituloLogin.textContent = modoCadastro ? "CRIAR CONTA" : "LOGIN";
         if (botaoLogin) botaoLogin.textContent = modoCadastro ? "Cadastrar e entrar" : "Entrar";
@@ -1020,5 +1048,138 @@ document.addEventListener("DOMContentLoaded", () => {
         );
       });
     });
+  }
+
+  /* =========================================================
+7. FILTRO RÁPIDO POR INSTITUIÇÃO (#parceiros-instituicoes)
+     ========================================================= */
+  const secaoInstituicoes = document.getElementById("parceiros-instituicoes");
+  if (secaoInstituicoes) {
+    const intro = secaoInstituicoes.querySelector(".trilha-intro");
+    const blocos = Array.from(secaoInstituicoes.querySelectorAll(".nivel"));
+
+    if (intro && blocos.length && !intro.querySelector("[data-filtro-instituicao]")) {
+      const filtros = [
+        { id: "todos", label: "Todas" },
+        { id: "bloco-serasa", label: "Serasa Experian" },
+        { id: "bloco-proa", label: "Instituto PROA" },
+        { id: "bloco-senac", label: "Senac" },
+        { id: "bloco-outras-empresas", label: "Outras" }
+      ];
+
+      const barraFiltro = document.createElement("div");
+      barraFiltro.className = "atalhos-trilhas";
+      barraFiltro.setAttribute("role", "group");
+      barraFiltro.setAttribute("aria-label", "Filtrar cursos por instituição");
+
+      filtros.forEach((item, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = item.label;
+        btn.dataset.filtroInstituicao = item.id;
+
+        if (index === 0) {
+          btn.classList.add("ativo");
+          btn.setAttribute("aria-pressed", "true");
+        } else {
+          btn.setAttribute("aria-pressed", "false");
+        }
+
+        btn.addEventListener("click", () => {
+          barraFiltro.querySelectorAll("button").forEach((b) => {
+            b.classList.remove("ativo");
+            b.setAttribute("aria-pressed", "false");
+          });
+
+          btn.classList.add("ativo");
+          btn.setAttribute("aria-pressed", "true");
+
+          blocos.forEach((bloco) => {
+            const mostrar = item.id === "todos" || bloco.id === item.id;
+            bloco.hidden = !mostrar;
+
+            if (mostrar) {
+              const trilho = bloco.querySelector(".carrossel");
+              if (trilho) trilho.scrollLeft = 0;
+
+              bloco.querySelectorAll(".carrossel").forEach((c) => {
+                const setas = Array.from(c.closest(".nivel")?.querySelectorAll(".btn-seta") || []);
+                if (setas.length) {
+                  const semRolagem = c.scrollWidth - c.clientWidth <= 8;
+                  setas.forEach((seta) => (seta.disabled = semRolagem));
+                  setas[0].parentElement.hidden = semRolagem;
+                }
+              });
+            }
+          });
+        });
+
+        barraFiltro.appendChild(btn);
+      });
+
+      intro.appendChild(barraFiltro);
+    }
+  }
+
+  /* =========================================================
+8. ÍCONES REAIS DE LINKEDIN E INSTAGRAM NO RODAPÉ (SEM SIGLAS)
+     ========================================================= */
+  const redesRodape = [
+    {
+      chaves: ["in", "linkedin"],
+      nome: "LinkedIn",
+      url: "https://www.linkedin.com/in/seu-usuario/",
+      svg: `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+        </svg>
+      `
+    },
+    {
+      chaves: ["ig", "instagram"],
+      nome: "Instagram",
+      url: "https://www.instagram.com/seu-usuario/",
+      svg: `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+        </svg>
+      `
+    }
+  ];
+
+  const linksRodape = Array.from(document.querySelectorAll(".footer-social a"));
+  let substituiuRodape = false;
+
+  linksRodape.forEach((link) => {
+    const texto = (link.getAttribute("aria-label") || link.textContent || "").trim().toLowerCase();
+    const rede = redesRodape.find((item) => item.chaves.includes(texto));
+    if (rede) {
+      link.innerHTML = rede.svg;
+      link.setAttribute("aria-label", rede.nome);
+      substituiuRodape = true;
+    }
+  });
+
+  if (!substituiuRodape) {
+    let caixaSocial = document.querySelector(".footer-social");
+    const containerFooter = document.querySelector(".footer-container");
+
+    if (!caixaSocial && containerFooter) {
+      caixaSocial = document.createElement("div");
+      caixaSocial.className = "footer-social";
+      containerFooter.appendChild(caixaSocial);
+    }
+
+    if (caixaSocial) {
+      caixaSocial.innerHTML = redesRodape
+        .map(
+          (rede) => `
+          <a href="${rede.url}" target="_blank" rel="noopener noreferrer" aria-label="${rede.nome}">
+            ${rede.svg}
+          </a>
+        `
+        )
+        .join("");
+    }
   }
 });
