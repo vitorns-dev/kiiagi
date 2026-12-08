@@ -1128,21 +1128,38 @@ button:disabled {
   margin-top: 36px;
 }
 
-.atalhos-trilhas a {
+.atalhos-trilhas a,
+.atalhos-trilhas button {
   padding: 9px 20px;
   border: 2px solid var(--cor-branco);
   border-radius: 999px;
+  background-color: transparent;
   color: var(--cor-branco);
+  font-family: var(--fonte-principal);
   font-size: 0.95rem;
   font-weight: 600;
+  line-height: 1.25;
   text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
 
 .atalhos-trilhas a:hover,
-.atalhos-trilhas a:focus-visible {
+.atalhos-trilhas a:focus-visible,
+.atalhos-trilhas button:hover,
+.atalhos-trilhas button:focus-visible {
   background-color: var(--cor-branco);
   color: var(--cor-bordo);
+}
+
+.atalhos-trilhas button.ativo {
+  background-color: var(--cor-branco);
+  color: var(--cor-bordo);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.atalhos-trilhas button:active {
+  transform: scale(0.97);
 }
 
 .area-carreira {
