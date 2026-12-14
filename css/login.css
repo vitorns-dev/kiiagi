@@ -1,0 +1,38 @@
+
+.login { position: relative; min-height: 1011px; overflow: hidden; background: #fff; }
+.login__onda { position: absolute; left: 0; width: 100%; }
+.login__onda--1 { top: 14px; height: 709px; }
+.login__onda--2 { top: 247px; height: 594px; }
+.login__base { position: absolute; left: 0; right: 0; top: 840px; bottom: 0; background: var(--vinho); }
+
+.login__cartao { position: absolute; top: 137px; left: 50%; transform: translateX(-50%); width: 919px; height: 581px; display: flex; background: #fff; border: 4px solid var(--vermelho-hover); border-radius: 27px; overflow: hidden; }
+.login__imagem { flex: none; width: 459px; height: 100%; object-fit: cover; border-right: 2px solid var(--vermelho-hover); }
+.login__form { position: relative; flex: 1; padding-top: 82px; display: flex; flex-direction: column; align-items: center; }
+.login__titulo { font-size: 25px; font-weight: 500; color: #000; margin-bottom: 31px; line-height: 23px; }
+.login__campos { width: 303px; }
+.login__campos label { display: block; padding-left: 7px; margin-bottom: 7px; line-height: 18px; font-size: 15px; font-weight: 300; color: #000; }
+.login__campos input[type="email"], .login__campos input[type="password"] { display: block; width: 100%; height: 38px; margin-bottom: 21px; padding: 0 10px; background: #e5e5ea; border: 1px solid #000; border-radius: 6px; font-family: inherit; font-size: 15px; }
+.login__opcoes { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 18px; padding-left: 0; font-size: 12px; font-weight: 300; }
+.login__opcoes label { display: flex; align-items: center; gap: 3px; margin: 0; padding: 0; font-size: 12px; }
+.login__opcoes input { appearance: none; width: 15px; height: 15px; background: #fff; border: 1px solid #000; }
+.login__opcoes input:checked { background: var(--vinho); box-shadow: inset 0 0 0 2px #fff; }
+.login__opcoes a { color: var(--vinho); }
+.btn-login { display: flex; align-items: center; justify-content: center; width: 303px; height: 38px; background: #fff; border: 2px solid var(--vinho); border-radius: 6px; color: var(--vinho); font-size: 15px; font-weight: 500; transition: background .25s, color .25s; }
+.btn-login:hover { background: var(--vinho); color: #fff; }
+.login__conta { width: 303px; margin-top: 17px; font-size: 14px; font-weight: 300; line-height: 13px; }
+.login__conta a { margin-left: 8px; color: var(--vinho); }
+.login__sociais-titulo { margin-top: 34px; font-size: 14px; font-weight: 500; line-height: 13px; }
+.login__sociais { margin-top: 10px; display: flex; gap: 16px; }
+.login__sociais button { width: 53px; height: 53px; padding: 0; background: none; border: 0; }
+.login__sociais img { width: 100%; height: 100%; }
+
+@media (max-width: 980px) {
+  .login__cartao { width: calc(100% - 32px); max-width: 520px; height: auto; min-height: 581px; }
+  .login__imagem { display: none; }
+  .login__form { padding: 60px 20px 50px; }
+}
+@media (max-width: 420px) {
+  .login__campos, .btn-login, .login__conta { width: 100%; }
+}
+.login__voltar { position: absolute; top: 24px; left: 24px; font-size: 14px; color: var(--vinho); }
+.login__voltar:hover { text-decoration: underline; }

@@ -1,0 +1,47 @@
+
+.cursos { background: var(--vermelho); }
+.cursos__conteudo { width: 1120px; max-width: 100%; margin: 0 auto; padding: 64px 0 88px; display: flex; flex-direction: column; gap: 72px; color: #fff; }
+
+.cursos__titulo { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.cursos__titulo h1 { max-width: 900px; font-size: 42px; font-weight: 900; line-height: 48px; }
+.cursos__titulo p { max-width: 780px; font-size: 17px; line-height: 26px; }
+.cursos__titulo .cursos__aviso { max-width: 640px; font-size: 14px; line-height: 20px; color: var(--rosa); }
+
+.niveis { display: flex; flex-direction: column; gap: 72px; }
+.nivel { display: flex; flex-direction: column; gap: 24px; }
+.nivel__cabecalho { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.nivel__titulo { display: flex; align-items: center; gap: 16px; max-width: 832px; }
+.nivel__numero { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--coral); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; }
+.nivel__textos { display: flex; flex-direction: column; gap: 4px; }
+.nivel__etiqueta { font-size: 13px; font-weight: 600; color: var(--rosa); }
+.nivel__textos h2 { font-size: 28px; font-weight: 800; line-height: 34px; }
+.nivel__textos p { font-size: 16px; line-height: 24px; }
+
+.setas { flex: none; display: flex; gap: 12px; }
+.seta { width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 2px solid var(--vinho); color: var(--vinho); font-size: 30px; font-weight: 700; line-height: 1; padding-bottom: 4px; transition: background .25s, opacity .25s; }
+.seta:hover:not(:disabled) { background: var(--rosa-hover); }
+.seta:disabled { opacity: .4; cursor: default; }
+
+
+.carrossel { display: flex; gap: 24px; overflow-x: hidden; scroll-behavior: smooth; }
+.curso { flex: none; width: 340px; display: flex; flex-direction: column; gap: 12px; padding: 24px 24px 28px; background: #fff; color: var(--texto); border: 4px solid var(--vinho); border-radius: 20px; }
+.curso__topo { display: flex; align-items: center; gap: 12px; }
+.curso__icone { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--coral); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; }
+.curso h3 { font-size: 19px; font-weight: 700; line-height: 24px; }
+.curso__instituicao { font-size: 14px; font-weight: 600; color: var(--vermelho); }
+.curso__info { display: flex; flex-direction: column; gap: 6px; margin-bottom: auto; }
+.curso__info div { display: flex; gap: 8px; font-size: 14px; line-height: 20px; }
+.curso__info dt { flex: none; width: 76px; font-size: 13px; font-weight: 300; color: #6b6168; }
+.curso__info dd { font-weight: 500; }
+.curso__botao { padding: 12px 20px; background: var(--rosa); border: 1px solid var(--vinho); border-radius: 5px; color: var(--vinho); font-size: 16px; font-weight: 500; text-align: center; transition: background .25s, color .25s; }
+.curso__botao:hover { background: var(--vinho); color: #fff; }
+
+.cursos__vazio { text-align: center; font-size: 17px; line-height: 26px; }
+
+@media (max-width: 1160px) { .cursos__conteudo { padding-left: 20px; padding-right: 20px; } }
+@media (max-width: 760px) {
+  .cursos__titulo h1 { font-size: 32px; line-height: 38px; }
+  .nivel__cabecalho { flex-direction: column; align-items: flex-start; }
+  .nivel__textos h2 { font-size: 24px; line-height: 30px; }
+  .curso { width: 290px; }
+}

@@ -1,95 +1,43 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | Kiiagi</title>
-
-    <link rel="stylesheet" href="../css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login – Kiiagi</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/login.css">
 </head>
 <body>
+  <main class="login">
+    <img class="login__onda login__onda--1" src="../assets/images/login-onda-1.svg" alt="">
+    <img class="login__onda login__onda--2" src="../assets/images/login-onda-2.svg" alt="">
+    <div class="login__base"></div>
 
-<main class="login-container">
-
-    <section class="login-card">
-
-        <form class="login-form">
-
-            <h1>LOGIN</h1>
-
-            <div class="campo">
-                <label for="email">E-mail</label>
-                <input
-                    id="email"
-                    type="email"
-                    placeholder="Digite seu e-mail"
-                    required>
-            </div>
-
-            <div class="campo">
-                <label for="senha">Senha</label>
-                <input
-                    id="senha"
-                    type="password"
-                    placeholder="Digite sua senha"
-                    required>
-            </div>
-
-            <div class="login-opcoes">
-
-                <label>
-                    <input type="checkbox">
-                    Manter conectado
-                </label>
-
-                <a href="#">
-                    Esqueci minha senha
-                </a>
-
-            </div>
-
-            <button
-                type="submit"
-                class="btn-login">
-                Entrar
-            </button>
-
-            <div class="login-divisor">
-                ou
-            </div>
-
-            <div class="login-social-icones">
-
-                <button
-                    type="button"
-                    aria-label="Facebook"
-                    class="btn-facebook">
-                    Facebook
-                </button>
-
-                <button
-                    type="button"
-                    aria-label="Google"
-                    class="btn-google">
-                    Google
-                </button>
-
-            </div>
-
-            <p class="login-cadastro">
-                Não possui uma conta?
-                <a href="#">
-                    Inscrever-se
-                </a>
-            </p>
-
-        </form>
-
+    <section class="login__cartao">
+      
+      <img class="login__imagem" src="../assets/images/login-ilustracao.png" alt="Ilustração de uma pessoa diante de uma porta iluminada">
+      <form class="login__form">
+        <a class="login__voltar" href="../index.html">← Voltar</a>
+        <h1 class="login__titulo">LOGIN</h1>
+        <div class="login__campos">
+          <label for="email">Email:</label>
+          <input type="email" id="email">
+          <label for="senha">Senha:</label>
+          <input type="password" id="senha">
+          <div class="login__opcoes">
+            <label><input type="checkbox"> Manter conectado</label>
+            <a href="#">Esqueceu a senha?</a>
+          </div>
+          <a class="btn-login" href="../index.html">Entrar</a>
+        </div>
+        <p class="login__conta">Não tem uma conta? <a href="#">Inscrever-se</a></p>
+        <p class="login__sociais-titulo">Entrar com</p>
+        <div class="login__sociais">
+          <button type="button" aria-label="Facebook"><img src="../assets/icons/facebook.svg" alt=""></button>
+          <button type="button" aria-label="Google"><img src="../assets/icons/google.svg" alt=""></button>
+        </div>
+      </form>
     </section>
-
-</main>
-
-<script src="../js/script.js"></script>
-
+  </main>
 </body>
 </html>
