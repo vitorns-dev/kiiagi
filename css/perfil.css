@@ -1,0 +1,50 @@
+
+.perfil-pagina { background: var(--vermelho); }
+.perfil { background: #fff; border-radius: 27px; overflow: hidden; }
+.perfil__area { max-width: 1280px; margin: 0 auto; padding: 48px 54px 56px; background: var(--vermelho); }
+
+.perfil__apresentacao { display: flex; align-items: center; gap: 24px; padding: 32px 40px; background: #ffc8cc; }
+.perfil__icone { flex: none; width: 80px; height: 80px; }
+.perfil__etiqueta { font-size: 13px; font-weight: 600; color: var(--vinho); }
+.perfil__apresentacao h1 { font-size: 30px; font-weight: 800; }
+
+.perfil__dados { display: flex; flex-wrap: wrap; gap: 32px; padding: 36px 40px; }
+.dados { width: 620px; max-width: 100%; display: flex; flex-direction: column; gap: 24px; }
+.dados__titulo { display: flex; align-items: center; gap: 16px; }
+.dados__titulo h2 { flex: 1; font-size: 22px; font-weight: 800; }
+.btn-editar { height: 46px; padding: 11px 20px; background: #fff; border: 1px solid var(--vermelho); border-radius: 6px; color: var(--vinho); font-size: 15px; font-weight: 500; transition: background .25s; }
+.btn-editar:hover, .btn-editar.ativo { background: var(--rosa-hover); }
+.dados__texto { font-size: 15px; color: #5b5358; }
+.campos { display: grid; grid-template-columns: 300px 300px; gap: 20px; }
+.campo { display: flex; flex-direction: column; gap: 8px; }
+.campo label { font-size: 14px; font-weight: 500; }
+.campo input { height: 48px; padding: 13px 14px; background: #e5e5ea; border: 2px solid transparent; border-radius: 6px; font: inherit; font-size: 15px; color: var(--texto); }
+.campo input:not([readonly]) { background: #fff; border-color: var(--vermelho); outline: none; }
+.dados__nota { font-size: 12px; color: #5b5358; }
+.dados__acoes { display: flex; gap: 12px; }
+.dados__acoes .btn-grande { width: auto; height: 48px; }
+
+.vocacional { width: 440px; max-width: 100%; display: flex; flex-direction: column; gap: 16px; padding: 28px; background: var(--rosa); border: 1px solid var(--vermelho); border-radius: 20px; align-self: flex-start; }
+.vocacional .vocacional__etiqueta { font-size: 12px; font-weight: 600; color: var(--vinho); }
+.vocacional__grupo { display: flex; flex-direction: column; gap: 8px; }
+.vocacional__grupo--titulo { gap: 10px; }
+.vocacional .vocacional__grande { font-size: 26px; font-weight: 800; color: var(--vermelho); }
+.vocacional__divisor { width: 100px; height: 1px; background: #ffc8cc; }
+.vocacional .vocacional__area { font-size: 22px; font-weight: 700; }
+.vocacional p { font-size: 15px; }
+.vocacional h3 { font-size: 16px; font-weight: 600; color: var(--vinho); }
+.vocacional ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.vocacional li { display: flex; gap: 8px; font-size: 14px; line-height: 22px; }
+.vocacional li::before { content: "•"; font-size: 15px; font-weight: 700; color: var(--vermelho); }
+.vocacional .vocacional__carreiras { font-size: 14px; }
+
+@media (max-width: 1160px) { .perfil__area { padding-left: 20px; padding-right: 20px; } .perfil__dados { padding: 28px 24px; } }
+@media (max-width: 900px) { .vocacional { width: 100%; } }
+@media (max-width: 680px) {
+  .campos { grid-template-columns: 1fr; }
+  .perfil__apresentacao { padding: 24px; gap: 16px; }
+  .perfil__icone { width: 56px; height: 56px; }
+  .perfil__apresentacao h1 { font-size: 24px; }
+  .dados__acoes { flex-direction: column; }
+  .dados__acoes .btn-grande { width: 100%; }
+}

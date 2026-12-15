@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teste vocacional – Kiiagi</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/teste-vocacional.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a class="header__logo" href="../index.html"><img src="../assets/images/logo.svg" alt="Kiiagi"></a>
+      <nav class="header__nav">
+        <a class="nav-link" href="teste-vocacional.html">Teste</a>
+        <a class="nav-link" href="../index.html#sobre">Sobre nós</a>
+        <a class="nav-link" href="../index.html#contato">Contato</a>
+      </nav>
+      <a class="btn-entrar" href="perfil.html"><img src="../assets/icons/person.svg" alt=""><span>Entrar</span></a>
+      <button class="header__toggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="teste">
+    <section class="teste__cartao">
+      <h1 class="teste__titulo" id="pergunta-titulo"></h1>
+      <div class="opcoes" id="opcoes"></div>
+      <div class="teste__rodape">
+        <div class="progresso">
+          <p id="contador"></p>
+          <div class="progresso__trilho"><div class="progresso__barra" id="barra-progresso"></div></div>
+        </div>
+        <button class="btn-proxima" id="btn-proxima" type="button" disabled>Próxima</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/perguntas.js"></script>
+  <script src="../js/teste-vocacional.js"></script>
+</body>
+</html>

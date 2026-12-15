@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil – Kiiagi</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/perfil.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a class="header__logo" href="../index.html"><img src="../assets/images/logo.svg" alt="Kiiagi"></a>
+      <nav class="header__nav">
+        <a class="nav-link" href="teste-vocacional.html">Teste</a>
+        <a class="nav-link" href="../index.html#sobre">Sobre nós</a>
+        <a class="nav-link" href="../index.html#contato">Contato</a>
+      </nav>
+      <a class="btn-entrar" href="perfil.html"><img src="../assets/icons/person.svg" alt=""><span>Perfil</span></a>
+      <button class="header__toggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="perfil-pagina">
+    <div class="perfil__area">
+      <section class="perfil">
+        <div class="perfil__apresentacao">
+          <img class="perfil__icone" src="../assets/icons/usuario.svg" alt="">
+          <div>
+            <p class="perfil__etiqueta">MEU PERFIL</p>
+            <h1>Perfil do usuário</h1>
+          </div>
+        </div>
+        <div class="perfil__dados">
+          <form class="dados" id="form-perfil">
+            <div class="dados__titulo">
+              <h2>Informações pessoais</h2>
+              <button type="button" class="btn-editar" id="btn-editar">Editar</button>
+            </div>
+            <p class="dados__texto">Mantenha seus dados atualizados para encontrar caminhos que combinam com você.</p>
+            <div class="campos">
+            <div class="campo">
+              <label for="p-nome">Nome completo</label>
+              <input id="p-nome" name="nome" type="text" value="Mariana Oliveira" readonly>
+            </div>
+            <div class="campo">
+              <label for="p-email">E-mail</label>
+              <input id="p-email" name="email" type="email" readonly>
+            </div>
+            <div class="campo">
+              <label for="p-senha">Senha</label>
+              <input id="p-senha" name="senha" type="password" value="senha123" readonly>
+            </div>
+            <div class="campo">
+              <label for="p-nascimento">Data de nascimento</label>
+              <input id="p-nascimento" name="nascimento" type="text" readonly>
+            </div>
+            <div class="campo">
+              <label for="p-cidade">Cidade</label>
+              <input id="p-cidade" name="cidade" type="text" readonly>
+            </div>
+            <div class="campo">
+              <label for="p-estado">Estado</label>
+              <input id="p-estado" name="estado" type="text" readonly>
+            </div>
+            <div class="campo">
+              <label for="p-telefone">Telefone</label>
+              <input id="p-telefone" name="telefone" type="tel" readonly>
+            </div>
+            <div class="campo">
+              <label for="p-escolaridade">Escolaridade</label>
+              <input id="p-escolaridade" name="escolaridade" type="text" readonly>
+            </div>
+            </div>
+            <p class="dados__nota">Dados fictícios para demonstração do protótipo.</p>
+            <div class="dados__acoes">
+              <button type="submit" class="btn-grande btn-grande--cheio">Salvar alterações</button>
+              <button type="button" class="btn-grande btn-grande--vazio" id="btn-cancelar">Cancelar</button>
+            </div>
+          </form>
+          <aside class="vocacional" id="vocacional"></aside>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer" id="contato">
+      <div class="footer__inner">
+        <img class="footer__logo" src="../assets/images/logo-branco.svg" alt="Kiiagi">
+        <div class="footer__contato footer__contato--tel"><span class="circulo"><img src="../assets/icons/telephone.svg" alt=""></span>(11) 91111-1111</div>
+        <div class="footer__contato footer__contato--email"><span class="circulo"><img src="../assets/icons/envelope.svg" alt=""></span>kiiagi@gmail.com</div>
+        <div class="footer__social">
+          <a class="circulo circulo--grande" href="#" aria-label="LinkedIn"><img src="../assets/icons/linkedin.svg" alt=""></a>
+          <a class="circulo circulo--grande" href="#" aria-label="Instagram"><img src="../assets/icons/instagram.svg" alt=""></a>
+        </div>
+      </div>
+      <div class="footer__linha"></div>
+    </footer>
+  </main>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/areas.js"></script>
+  <script src="../js/perfil.js"></script>
+</body>
+</html>
